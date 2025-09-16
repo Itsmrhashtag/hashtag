@@ -1,0 +1,379 @@
+:root {
+    --dark-navy: #0a192f;
+    --light-navy: #112240;
+    --slate: #8892b0;
+    --light-slate: #ccd6f6;
+    --accent: #64ffda;
+    --font-sans: 'Poppins', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+}
+
+/* --- Basic Setup & Pre-Loader --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: var(--dark-navy);
+    color: var(--slate);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+#loader {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: var(--dark-navy); z-index: 9999; display: flex;
+    justify-content: center; align-items: center; flex-direction: column;
+    transition: opacity 0.5s ease 0.5s;
+}
+#loader.loaded { opacity: 0; pointer-events: none; }
+#loader .spinner {
+    width: 50px; height: 50px;
+    border: 5px solid var(--light-navy);
+    border-top: 5px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+#loader p { font-family: var(--font-mono); color: var(--accent); margin-top: 20px;}
+
+/* --- Layering & 3D Canvas --- */
+#threejs-canvas {
+    position: fixed; top: 0; left: 0; outline: none;
+    z-index: 1; /* Lowest layer */
+    pointer-events: none; /* Allows clicks to pass through */
+}
+
+/* --- Content Layering --- */
+main, footer {
+    position: relative;
+    z-index: 2; /* Content sits above the canvas */
+    width: 100%;
+}
+
+
+/* --- Header & Navigation (THE CRITICAL FIX IS HERE) --- */
+header {
+    background-color: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100; /* HIGH Z-INDEX TO ENSURE IT'S ON TOP OF ALL PAGE CONTENT */
+}
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1200px; margin: 0 auto; padding: 0 2rem; width: 100%;
+}
+nav .logo { color: var(--accent); font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+nav ul li { margin-left: 1.5rem; }
+nav ul li a { color: var(--light-slate); text-decoration: none; font-family: var(--font-mono); transition: color 0.3s ease; }
+nav ul li a:hover { color: var(--accent); }
+.menu-btn {
+    display: none; cursor: pointer; z-index: 1001;
+    background: none; border: none; padding: 10px;
+}
+.menu-btn .line { width: 25px; height: 3px; background-color: var(--accent); margin: 5px 0; transition: all 0.3s ease; }
+
+
+/* --- General Section Styling --- */
+main { padding: 0 1.5rem; }
+section { max-width: 900px; margin: 0 auto; padding: 120px 0; min-height: auto; }
+section:first-of-type { min-height: 100vh; }
+h2 {
+    font-family: var(--font-mono); font-size: clamp(24px, 5vw, 32px);
+    color: var(--light-slate); margin-bottom: 30px;
+}
+h2::before { content: '.'; color: var(--accent); margin-right: 5px; }
+
+
+/* --- Hero Section & Scroll Indicator --- */
+#hero {
+    display: flex; justify-content: center; flex-direction: column;
+    height: 100vh; text-align: center; padding: 0;
+}
+#hero h1 {
+    font-size: clamp(36px, 8vw, 72px); font-weight: 700;
+    color: var(--light-slate);
+    margin: 0;
+    text-shadow: 0 0 15px rgba(100, 255, 218, 0.3);
+}
+#hero .subtitle {
+    color: var(--accent); font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 4vw, 1.2rem); margin-top: 1rem;
+}
+.scroll-down-indicator {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    width: 2px; height: 40px; background-color: var(--slate);
+}
+.scroll-down-indicator span {
+    display: block; width: 10px; height: 10px; border-bottom: 2px solid var(--slate);
+    border-right: 2px solid var(--slate);
+    transform: rotate(45deg);
+    position: absolute; bottom: -10px; left: -4px;
+    animation: scroll-pulse 2s infinite;
+}
+@keyframes scroll-pulse { 0% { opacity: 0; transform: translateY(-10px) rotate(45deg); } 50% { opacity: 1; transform: translateY(0) rotate(45deg); } 100% { opacity: 0; transform: translateY(10px) rotate(45deg); } }
+
+/* --- Journey Section with Photo --- */
+.journey-content { 
+    display: grid; 
+    grid-template-columns: 1fr; /* Default mobile layout: photo on top */
+    align-items: center; 
+    gap: 2rem; 
+}
+
+.profile-photo {
+    width: 300px;  /* INCREASED SIZE */
+    height: 300px; /* INCREASED SIZE */
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    overflow: hidden;
+    justify-self: center; /* Centers the photo in the grid column */
+    box-shadow: 0 0 25px rgba(100, 255, 218, 0.3); /* Enhanced glow */
+}
+
+.profile-photo img {
+    width: 110%;
+    height: 110%;
+    object-fit: cover; /* Correctly zooms to fill the circle */
+}
+
+/* ... rest of your timeline styles ... */
+.timeline { position: relative; padding-top: 1rem; }
+.timeline::before {
+    content: ''; position: absolute; left: 10px; top: 1rem; bottom: 0;
+    width: 2px; background: var(--light-navy);
+}
+.timeline-item { position: relative; margin-bottom: 40px; padding-left: 35px; }
+.timeline-item::before {
+    content: ''; position: absolute; left: 2px; top: 5px; width: 16px; height: 16px;
+    background: var(--accent); border-radius: 50%; border: 3px solid var(--dark-navy);
+}
+.timeline-content h3 { font-size: 1.1rem; color: var(--light-slate); margin: 0 0 10px 0; }
+.timeline-content p { margin: 0; max-width: 60ch; }
+
+/* --- Toolkit Section --- */
+#toolkit h2::before { content: '.'; color: var(--accent); margin-right: 5px; }
+.stack-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.stack-card {
+    padding: 1rem 1.5rem; background: rgba(17, 34, 64, 0.7);
+    border: 1px solid var(--light-navy); border-radius: 8px;
+    font-family: var(--font-mono); font-weight: 600;
+    backdrop-filter: blur(5px); transition: all 0.3s ease;
+}
+.stack-card:hover { transform: translateY(-10px); border-color: var(--accent); color: var(--accent); }
+
+/* --- Philosophy Section --- */
+#philosophy { display: flex; justify-content: center; align-items: center; text-align: center; }
+.philosophy-content h3 { color: var(--accent); font-family: var(--font-mono); font-size: 1.5rem; }
+.philosophy-content p { font-size: 1.2rem; max-width: 600px; margin: 20px auto 0 auto; line-height: 1.6; }
+
+/* --- Projects Section --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+.project-card {
+    background: var(--light-navy); border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -15px rgba(2,12,27,0.7);
+    display: flex; flex-direction: column;
+    border: 1px solid transparent;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+}
+.project-placeholder-bg { width: 100%; height: 180px; background-color: var(--dark-navy); }
+.project-placeholder-bg svg { width: 100%; height: 100%; }
+.card-content { flex-grow: 1; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+.card-content h3 { margin-top: 0; color: var(--light-slate); }
+.project-links { margin-top: 1.5rem; }
+
+/* --- Contact Section --- */
+#contact { text-align: center; }
+
+/* --- Buttons --- */
+.button, .button-outline, .button-terminal {
+    display: inline-block; padding: 0.75rem 1.5rem; border-radius: 4px;
+    text-decoration: none; font-family: var(--font-mono); font-size: 1rem;
+    transition: all 0.3s ease; cursor: pointer;
+}
+.button {
+    background-color: var(--accent); border: 1px solid var(--accent);
+    color: var(--dark-navy); font-weight: 700;
+}
+.button-outline, .button-terminal {
+    background: transparent; border: 1px solid var(--accent);
+    color: var(--accent);
+}
+.button:hover, .button-outline:hover, .button-terminal:hover {
+    background-color: rgba(100, 255, 218, 0.1);
+    color: var(--accent);
+}
+.button:hover { background-color: var(--accent); color: var(--dark-navy); opacity: 0.8; }
+
+/* --- Terminal Launcher & Modal --- */
+#launch-terminal {
+    position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
+    background: var(--light-navy); border: 1px solid var(--slate);
+    border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    cursor: pointer; z-index: 1000; color: var(--slate);
+    transition: all 0.3s ease;
+}
+#launch-terminal:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-5px) rotate(15deg); }
+#launch-terminal svg { width: 25px; height: 25px; }
+#terminal-modal {
+    width: 100%; height: 100%; border-radius: 0; max-width: none;
+    top: 0; left: 0; transform: none; position: fixed;
+    z-index: 2000; display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+#terminal-modal.hidden { display: none; }
+#terminal-modal .header {
+    background-color: #21252b; padding: 10px 15px; display: flex;
+    justify-content: space-between; align-items: center;
+    border-top-left-radius: 8px; border-top-right-radius: 8px; cursor: move;
+}
+#terminal-modal .header .title { font-family: var(--font-mono); color: var(--slate); }
+#terminal-modal .header .close-btn { background: none; border: none; color: var(--slate); font-size: 1.5rem; cursor: pointer; }
+#terminal-modal .content { flex-grow: 1; padding: 5px; }
+#terminal-modal iframe { width: 100%; height: 100%; border: none; border-bottom-left-radius: 6px; border-bottom-right-radius: 6px;}
+
+/* --- Footer --- */
+footer { text-align: center; padding: 2rem; color: var(--slate); }
+
+/* --- General Scroll Fade Animation --- */
+.scroll-fade { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.scroll-fade.visible { opacity: 1; transform: translateY(0); }
+
+/*******************************************/
+/************ RESPONSIVE DESIGN ************/
+/*******************************************/
+
+@media (min-width: 769px) {
+    .journey-content { grid-template-columns: 200px 1fr; gap: 3rem; }
+    #terminal-modal {
+        width: 90%; height: 85%; border-radius: 8px;
+        max-width: 1200px; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        display: flex; flex-direction: column; justify-content: center;
+        position: fixed; top: 0; right: 0;
+        width: min(75vw, 400px); height: 100vh;
+        background-color: var(--light-navy);
+        transform: translateX(100%); transition: transform 0.3s ease-in-out;
+        margin: 0; padding: 5rem 0; list-style: none;
+        z-index: 1000;
+    }
+    nav ul.active { transform: translateX(0); }
+    nav ul li { margin: 1.5rem 0; text-align: center; }
+    
+    .menu-btn { display: block; z-index: 1001; }
+    .menu-btn.active .line-1 { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-btn.active .line-2 { opacity: 0; }
+    .menu-btn.active .line-3 { transform: rotate(-45deg) translate(7px, -6px); }
+}
+
+/* --- NEW: Contact Form Styles for FormSubmit.co --- */
+#contact-form {
+    max-width: 800px;
+    margin: 40px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.form-group {
+    flex: 1; /* Allows the groups to grow and fill the row */
+}
+
+.form-group.full-width {
+    width: 100%;
+}
+
+.input-control {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--light-navy);
+    border: 1px solid var(--slate);
+    border-radius: 4px;
+    color: var(--light-slate);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(100, 255, 218, 0.2);
+}
+
+textarea.input-control {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#contact-form button {
+    width: fit-content;
+    margin: 1rem auto 0 auto; /* Center the button */
+    cursor: pointer;
+}
+
+
+/* --- Responsive adjustment for the form --- */
+@media (min-width: 768px) {
+    .form-row {
+        flex-direction: row;
+    }
+}
+
+#thanks-message {
+    max-width: 800px;
+    margin: 40px auto 0 auto;
+    padding: 2rem;
+    text-align: center;
+    background-color: rgba(100, 255, 218, 0.1);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    color: var(--light-slate);
+    transition: opacity 0.5s ease;
+}
+
+#thanks-message h3 {
+    margin: 0 0 10px 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+}
+
+#thanks-message p {
+    margin: 0;
+}
+
+/* This class will be used by JavaScript to hide the element */
+#thanks-message.hidden {
+    display: none;
+}

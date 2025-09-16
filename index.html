@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pushpraj Kushwaha // DevOps & Software Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loader"><div class="spinner"></div><p>Building Digital Constellation...</p></div>
+    <canvas id="threejs-canvas"></canvas>
+    <div id="launch-terminal" title="Launch Developer Mode"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3zm9.5 5.5h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm-3.354-.854L4.793 6.293a.5.5 0 0 0-.707.707l1.647 1.646-1.647 1.646a.5.5 0 0 0 .707.707l1.354-1.353a.5.5 0 0 0 0-.708L6.146 7.646z"/></svg></div>
+    <div id="terminal-modal" class="hidden">
+        <div class="header"><span class="title">user@pushpraj.dev:~$</span><button class="close-btn" title="Exit Developer Mode">×</button></div>
+        <div class="content"><iframe src="terminal/index.html"></iframe></div>
+    </div>
+    <header>
+        <nav>
+            <a href="#" class="logo">&lt;Pushpraj /&gt;</a>
+            <ul>
+                <li><a href="#journey">.journey()</a></li>
+                <li><a href="#toolkit">.toolkit()</a></li>
+                <li><a href="#projects">.projects()</a></li>
+                <li><a href="#contact">.contact()</a></li>
+            </ul>
+            <button class="menu-btn" aria-label="Open Menu"><div class="line line-1"></div><div class="line line-2"></div><div class="line line-3"></div></button>
+        </nav>
+    </header>
+    <main>
+        <section id="hero">
+            <h1>Pushpraj Kushwaha</h1>
+            <p class="subtitle">Software & DevOps Engineer | Bridging Code and Cloud.</p>
+            <div class="scroll-down-indicator"><span></span></div>
+        </section>
+        <section id="journey">
+            <h2>.myJourney()</h2>
+            <div class="journey-content">
+                <div class="profile-photo scroll-fade"><img src="assets/images/profile.png" alt="Pushpraj Kushwaha"></div>
+                <div class="timeline">
+                    <div class="timeline-item scroll-fade">
+                        <h3>Foundation in Software Engineering</h3>
+                        <p>My career started with a deep dive into Java and Spring Boot, building scalable web applications and mastering the principles of robust backend architecture.</p>
+                    </div>
+                    <div class="timeline-item scroll-fade">
+                        <h3>Transition to DevOps</h3>
+                        <p>I discovered a passion for the bigger picture: not just writing code, but automating its deployment, ensuring its reliability, and optimizing its infrastructure. This led me to embrace the DevOps culture and its powerful toolset.</p>
+                    </div>
+                    <div class="timeline-item scroll-fade">
+                        <h3>Current Focus</h3>
+                        <p>Today, I thrive at the intersection of development and operations, using tools like Docker, Kubernetes, and CI/CD pipelines to create efficient, resilient, and automated systems in the cloud.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="toolkit">
+            <h2>.myToolkit()</h2>
+            <div class="stack-grid">
+                <div class="stack-card scroll-fade"><h4>Docker</h4></div>
+                <div class="stack-card scroll-fade"><h4>Kubernetes (k8s)</h4></div>
+                <div class="stack-card scroll-fade"><h4>CI/CD (Jenkins, GitHub Actions)</h4></div>
+                <div class="stack-card scroll-fade"><h4>AWS</h4></div>
+                <div class="stack-card scroll-fade"><h4>Terraform (IaC)</h4></div>
+                <div class="stack-card scroll-fade"><h4>Java & Spring Boot</h4></div>
+                <div class="stack-card scroll-fade"><h4>Linux & Shell Scripting</h4></div>
+                <div class="stack-card scroll-fade"><h4>Monitoring (Prometheus)</h4></div>
+            </div>
+        </section>
+        <section id="projects">
+            <h2>.featuredProjects()</h2>
+            <div class="projects-grid">
+                <div class="project-card scroll-fade">
+                    <!-- <div class="project-placeholder-bg"><svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#0a192f" /><stop offset="100%" stop-color="#112240" /></linearGradient></defs><rect width="100%" height="100%" fill="url(#g1)" /><path d="M 0 150 C 100 50, 200 250, 300 150 C 400 50, 400 250, 500 150" stroke="#64ffda" fill="none" stroke-width="2" /></svg></div> -->
+                    <div class="card-content"><h3>CI/CD Pipeline Automation</h3><p>Designed and implemented a complete CI/CD pipeline that automates the building, testing, and deployment of a Spring Boot application using Docker and Jenkins.</p></div>
+                </div>
+                <div class="project-card scroll-fade">
+                    <!-- <div class="project-placeholder-bg"><svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#0a192f" /><circle cx="250" cy="150" r="100" fill="#112240" /><circle cx="250" cy="150" r="80" stroke="#64ffda" stroke-width="2" fill="none" /></svg></div> -->
+                    <div class="card-content"><h3>Cloud Infrastructure Optimization</h3><p>Reduced monthly AWS costs by 30% through strategic migration of services to Linux, right-sizing EC2 instances, and implementing automated scaling policies.</p></div>
+                </div>
+                 <div class="project-card scroll-fade">
+                    <!-- <div class="project-placeholder-bg"><svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#112240"/><g stroke="#64ffda" stroke-width="1"><path d="M0 0 L500 300"/><path d="M500 0 L0 300"/></g></svg></div> -->
+                    <div class="card-content"><h3>Containerized Application</h3><p>Architected a containerized environment using Docker for a legacy Java web application, enabling consistent deployments and simplifying the development workflow.</p></div>
+                </div>
+            </div>
+        </section>
+        <section id="contact">
+            <h2>.contact()</h2>
+            <p>Have a project in mind or just want to connect? Drop me a line below or launch the terminal to get my details directly.</p>
+            
+            <!-- NEW FormSubmit.co CONTACT FORM with on-page confirmation -->
+            <form id="contact-form" action="https://formsubmit.co/kpushpraj54@gmail.com" method="POST">
+                
+                <!-- FormSubmit Settings -->
+                <!-- THIS IS THE KEY CHANGE: It redirects back to the main page with a #thanks hash -->
+                <input type="hidden" name="_captcha" value="false">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <input class="input-control" type="text" name="name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input class="input-control" type="email" name="email" placeholder="Email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                         <textarea class="input-control" name="message" placeholder="Your Message" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                     <button type="submit" class="button">Send Message</button>
+                </div>
+
+            </form>
+            
+            <!-- THIS IS THE NEW "THANK YOU" MESSAGE, HIDDEN BY DEFAULT -->
+            <div id="thanks-message" class="hidden">
+                <h3>Thank you for your message!</h3>
+                <p>I'll get back to you as soon as possible.</p>
+            </div>
+            
+        </section>
+    </main>
+    <footer><p>A Digital Playground by Pushpraj Kushwaha</p></footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

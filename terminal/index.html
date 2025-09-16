@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pushpraj Kushwaha :: Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- For syntax highlighting in the 'code' viewer -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+</head>
+<body>
+    <div id="threejs-container"></div>
+
+    <div id="terminal">
+        <div id="terminal-output"></div>
+        <div id="terminal-input-line">
+            <span id="prompt">user@pushpraj.dev:~$</span>
+            <input type="text" id="terminal-input" autocomplete="off" autofocus>
+            <span id="autocomplete-hint"></span>
+        </div>
+    </div>
+
+    <!-- VS Code-like Modal Viewer -->
+    <div id="code-viewer" class="hidden">
+        <div class="header">
+            <span class="title"></span>
+            <button class="close-btn">×</button>
+        </div>
+        <div class="content">
+            <pre><code class="language-javascript"></code></pre>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="data/filesystem.js"></script>
+    <script src="js/commands.js"></script>
+    <script src="js/three_scene.js"></script>
+    <script src="js/main.js"></script> <!-- Main script loaded last -->
+</body>
+</html>
